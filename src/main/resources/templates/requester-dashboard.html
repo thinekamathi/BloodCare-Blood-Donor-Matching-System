@@ -1,0 +1,307 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Requester Dashboard - BloodCare</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f5f6fa;
+            color: #292929;
+        }
+
+        nav {
+            background: #b51224;
+            color: white;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 18px;
+        }
+
+        .container {
+            width: 86%;
+            max-width: 1100px;
+            margin: 35px auto;
+        }
+
+        .welcome, .request-card, .empty {
+            background: white;
+            padding: 25px;
+            border-radius: 14px;
+            margin-bottom: 20px;
+            box-shadow: 0 3px 12px #0000000d;
+        }
+
+        .welcome h1 {
+            color: #b51224;
+        }
+
+        .btn {
+            display: inline-block;
+            border: none;
+            background: #b51224;
+            color: white;
+            padding: 11px 18px;
+            border-radius: 7px;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .cancel-btn {
+            background: #555;
+            margin-top: 10px;
+        }
+
+        .blood {
+            color: #b51224;
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 7px 12px;
+            background: #fff0f0;
+            color: #b51224;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+
+        .success {
+            background: #e5f8e9;
+            color: #16752b;
+            padding: 13px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .error {
+            background: #ffe8e8;
+            color: #b51224;
+            padding: 13px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .request-card p {
+            line-height: 1.6;
+        }
+
+        .donor-section {
+            background: #f0fff4;
+            border: 1px solid #b7e4c7;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 22px;
+        }
+
+        .donor-section h3 {
+            color: #16752b;
+            margin-top: 0;
+        }
+
+        .donor-card {
+            background: white;
+            padding: 16px;
+            border-radius: 8px;
+            margin-top: 12px;
+            border-left: 4px solid #198754;
+        }
+
+        .donor-card p {
+            margin: 9px 0;
+        }
+
+        @media(max-width: 650px) {
+            nav {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            nav a {
+                margin: 5px;
+            }
+
+            .container {
+                width: 92%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <h2>BloodCare</h2>
+    <div>
+        <a href="/requester/dashboard">Dashboard</a>
+        <a href="/blood-request">Request Blood</a>
+        <a href="/logout">Logout</a>
+    </div>
+</nav>
+
+<div class="container">
+
+    <div class="welcome">
+        <h1>
+            Welcome,
+            <span th:text="${user.name}">User</span>!
+        </h1>
+
+        <p>Manage your blood requests and track donor responses.</p>
+
+        <a href="/blood-request" class="btn">
+            + New Blood Request
+        </a>
+    </div>
+
+    <div th:if="${successMessage}"
+         class="success"
+         th:text="${successMessage}">
+    </div>
+
+    <div th:if="${errorMessage}"
+         class="error"
+         th:text="${errorMessage}">
+    </div>
+
+    <h2>My Blood Requests</h2>
+
+    <div th:if="${#lists.isEmpty(requests)}" class="empty">
+        <h3>No blood requests yet</h3>
+        <p>Your submitted requests will appear here.</p>
+
+        <a href="/blood-request" class="btn">
+            Request Blood
+        </a>
+    </div>
+
+    <div th:each="request : ${requests}" class="request-card">
+
+        <div class="blood"
+             th:text="${request.bloodGroup}">
+            B_POSITIVE
+        </div>
+
+        <p>
+            <strong>Request ID:</strong>
+            <span th:text="${request.id}"></span>
+        </p>
+
+        <p>
+            <strong>Patient Name:</strong>
+            <span th:text="${request.patientName}"></span>
+        </p>
+
+        <p>
+            <strong>Hospital:</strong>
+            <span th:text="${request.hospitalName}"></span>
+        </p>
+
+        <p>
+            <strong>Hospital Address:</strong>
+            <span th:text="${request.hospitalAddress}"></span>
+        </p>
+
+        <p>
+            <strong>Units Required:</strong>
+            <span th:text="${request.units}"></span>
+        </p>
+
+        <p>
+            <strong>Accepted Donors:</strong>
+            <span th:text="${request.acceptedCount}">0</span>
+        </p>
+
+        <p>
+            <strong>Required Date:</strong>
+            <span th:text="${request.requiredDate}"></span>
+        </p>
+
+        <p>
+            <strong>Status:</strong>
+            <span class="status"
+                  th:text="${request.status}">
+                OPEN
+            </span>
+        </p>
+
+        <!-- Accepted Donor Details -->
+
+        <div th:if="${!#lists.isEmpty(acceptedDonors[request.id])}"
+             class="donor-section">
+
+            <h3>✓ Accepted Donor Details</h3>
+
+            <p>Your blood request has been accepted by the following donor(s).</p>
+
+            <div th:each="donorNotification : ${acceptedDonors[request.id]}"
+                 class="donor-card">
+
+                <p>
+                    <strong>Donor Name:</strong>
+                    <span th:text="${donorNotification.donor.name}"></span>
+                </p>
+
+                <p>
+                    <strong>Phone Number:</strong>
+                    <span th:text="${donorNotification.donor.phone != null
+                        ? donorNotification.donor.phone : 'Not provided'}"></span>
+                </p>
+
+                <p>
+                    <strong>Email:</strong>
+                    <span th:text="${donorNotification.donor.email}"></span>
+                </p>
+
+                <p>
+                    <strong>Blood Group:</strong>
+                    <span th:text="${request.bloodGroup}"></span>
+                </p>
+
+                <p style="color:#16752b;font-weight:bold;">
+                    Accepted Successfully
+                </p>
+
+            </div>
+        </div>
+
+        <div th:if="${#lists.isEmpty(acceptedDonors[request.id])}">
+            <p style="color:#777;">
+                Waiting for donor acceptance. Donor details will appear here after acceptance.
+            </p>
+        </div>
+
+        <!-- Cancel Request -->
+
+        <form th:if="${request.status.name() == 'OPEN' or request.status.name() == 'PARTIALLY_ACCEPTED'}"
+              th:action="@{/requester/cancel/{id}(id=${request.id})}"
+              method="post"
+              onsubmit="return confirm('Are you sure you want to cancel this blood request?');">
+
+            <button type="submit" class="btn cancel-btn">
+                Cancel Request
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>

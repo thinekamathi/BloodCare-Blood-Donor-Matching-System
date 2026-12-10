@@ -1,0 +1,152 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | BloodCare</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #fff5f5;
+            color: #333;
+        }
+
+        header {
+            background: white;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        }
+
+        header h2 {
+            color: #c62828;
+            margin: 0;
+        }
+
+        .logout-btn {
+            background: #c62828;
+            color: white;
+            border: none;
+            padding: 11px 22px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 45px auto;
+            padding: 0 20px;
+        }
+
+        .welcome {
+            margin-bottom: 35px;
+        }
+
+        .welcome h1 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .welcome p {
+            color: #666;
+        }
+
+        .dashboard-cards {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+
+        .card {
+            background: white;
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 4px 18px rgba(0,0,0,0.07);
+            border-top: 4px solid #c62828;
+        }
+
+        .card h2 {
+            color: #c62828;
+            margin-top: 0;
+        }
+
+        .card p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .coming-soon {
+            display: inline-block;
+            margin-top: 12px;
+            color: #999;
+            font-size: 13px;
+        }
+
+        @media (max-width: 650px) {
+            .dashboard-cards {
+                grid-template-columns: 1fr;
+            }
+
+            header {
+                padding: 16px 5%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>BloodCare</h2>
+
+    <form th:action="@{/logout}" method="post">
+        <button type="submit" class="logout-btn">Logout</button>
+    </form>
+</header>
+
+<div class="container">
+
+    <div class="welcome">
+        <h1>Welcome to BloodCare!</h1>
+        <p>
+            Hello, <strong th:text="${userEmail}"></strong>
+        </p>
+        <p>What would you like to do today?</p>
+    </div>
+
+    <div class="dashboard-cards">
+
+        <div class="card">
+            <a th:href="@{/donor/register}">Become a Donor</a>
+            <p>
+                Register your donor details and help people
+                who need blood in emergencies.
+            </p>
+            <span class="coming-soon">Donor registration – Next step</span>
+        </div>
+
+        <div class="card">
+            <a th:href="@{/blood-request}">Request Blood</a>
+            <p>
+                Submit a blood request and find eligible
+                nearby donors based on your requirements.
+            </p>
+            <span class="coming-soon">Blood request – Next step</span>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

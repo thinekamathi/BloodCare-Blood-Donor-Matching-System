@@ -1,0 +1,143 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Donor Notifications - BloodCare</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f5f6fa;
+            color: #333;
+        }
+
+        .header {
+            background: #b5122b;
+            color: white;
+            padding: 20px 40px;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 35px auto;
+            padding: 20px;
+        }
+
+        .notification {
+            background: white;
+            padding: 22px;
+            margin-bottom: 18px;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+        }
+
+        .message {
+            font-size: 16px;
+            line-height: 1.6;
+        }
+
+        .status {
+            color: #b5122b;
+            font-weight: bold;
+            margin-top: 12px;
+        }
+
+        .empty {
+            background: white;
+            padding: 30px;
+            text-align: center;
+            border-radius: 10px;
+        }
+
+        a {
+            color: #b5122b;
+            text-decoration: none;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <h2>BloodCare - Donor Notifications</h2>
+</div>
+
+<div class="container">
+
+
+    <h2>Hello, <span th:text="${user.name}"></span></h2>
+    <p>Blood requests matching your blood group and location.</p>
+
+
+
+<div th:if="${successMessage}"
+     style="background:#d4edda;color:#155724;padding:12px;margin-bottom:15px;border-radius:6px;"
+     th:text="${successMessage}">
+</div>
+
+<div th:if="${errorMessage}"
+     style="background:#f8d7da;color:#721c24;padding:12px;margin-bottom:15px;border-radius:6px;"
+     th:text="${errorMessage}">
+</div>
+
+
+    <div th:if="${#lists.isEmpty(notifications)}" class="empty">
+        <h3>No notifications yet</h3>
+        <p>Matching blood requests will appear here.</p>
+    </div>
+
+    <div th:each="notification : ${notifications}" class="notification">
+
+        <p class="message" th:text="${notification.message}"></p>
+
+        <p>
+            Request status:
+            <strong th:text="${notification.bloodRequest.status}"></strong>
+        </p>
+
+        <p class="status"
+           th:if="${notification.responded}"
+           th:text="${notification.accepted ? 'You accepted this request' : 'You declined this request'}">
+        </p>
+
+        <p class="status" th:unless="${notification.responded}">
+            Waiting for your response
+        </p>
+
+
+<div th:if="${!notification.responded}"
+     style="display:flex;gap:12px;margin-top:20px;">
+
+    <form th:action="@{/donor/notifications/{id}/accept(id=${notification.id})}"
+          method="post">
+
+        <button type="submit"
+                style="background:#198754;color:white;border:0;
+                       padding:12px 25px;border-radius:6px;
+                       cursor:pointer;font-weight:bold;">
+            Accept
+        </button>
+    </form>
+
+    <form th:action="@{/donor/notifications/{id}/decline(id=${notification.id})}"
+          method="post">
+
+        <button type="submit"
+                style="background:#dc3545;color:white;border:0;
+                       padding:12px 25px;border-radius:6px;
+                       cursor:pointer;font-weight:bold;">
+            Decline
+        </button>
+    </form>
+
+</div>
+
+
+    </div>
+
+    <a href="/donor/dashboard">← Back to Donor Dashboard</a>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,141 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BloodCare | Home</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="logo">Blood<span>Care</span></div>
+
+      
+<nav>
+    <a href="/">Home</a>
+    <a href="#about">About</a>
+    <a href="#how">How It Works</a>
+
+    <div class="nav-auth">
+        <a th:if="${loggedIn == null or !loggedIn}"
+           th:href="@{/login}">
+            Login
+        </a>
+
+        <span th:if="${loggedIn}" class="welcome-text">
+            Welcome, <span th:text="${userEmail}"></span>
+        </span>
+
+        <form th:if="${loggedIn}"
+              th:action="@{/logout}"
+              method="post"
+              class="logout-form">
+            <button type="submit" class="logout-btn">
+                Logout
+            </button>
+        </form>
+    </div>
+</nav>
+
+</header>
+
+<section class="hero">
+    <div class="hero-content">
+        <p class="tagline">SAVE LIFE • DONATE BLOOD</p>
+
+        <h1>Every Drop Counts.<br>
+            <span>Every Donor Matters.</span>
+        </h1>
+
+        <p class="hero-description">
+            Connecting blood donors with people in need.
+            Find nearby eligible donors and help save lives
+            through faster blood matching.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="/register?role=DONOR" class="btn btn-primary">
+                Become a Donor
+            </a>
+
+            <a href="/register?role=REQUESTER" class="btn btn-secondary">
+                Request Blood
+            </a>
+        </div>
+    </div>
+
+    <div class="hero-image">
+        <div class="blood-circle">
+            <div class="blood-icon">+</div>
+            <h2>Donate Blood</h2>
+            <p>Be someone's reason to live.</p>
+        </div>
+    </div>
+</section>
+
+<section class="about" id="about">
+    <p class="section-tag">ABOUT BLOODCARE</p>
+    <h2>Making Blood Donation Easier</h2>
+
+    <div class="feature-grid">
+        <div class="feature-card">
+            <div class="feature-icon">🩸</div>
+            <h3>Quick Matching</h3>
+            <p>Find eligible blood donors based on blood group and location.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">📍</div>
+            <h3>Nearby Donors</h3>
+            <p>Connect with available donors in your surrounding area.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">🔔</div>
+            <h3>Instant Alerts</h3>
+            <p>Notify eligible donors when a blood request is submitted.</p>
+        </div>
+    </div>
+</section>
+
+<section class="how" id="how">
+    <p class="section-tag">SIMPLE PROCESS</p>
+    <h2>How It Works</h2>
+
+    <div class="steps">
+        <div class="step">
+            <span>01</span>
+            <h3>Register</h3>
+            <p>Create your donor or requester account.</p>
+        </div>
+
+        <div class="step">
+            <span>02</span>
+            <h3>Submit Request</h3>
+            <p>Enter the required blood group and hospital details.</p>
+        </div>
+
+        <div class="step">
+            <span>03</span>
+            <h3>Find Donors</h3>
+            <p>Our matching system identifies eligible nearby donors.</p>
+        </div>
+
+        <div class="step">
+            <span>04</span>
+            <h3>Save Lives</h3>
+            <p>Donors respond and coordinate the donation.</p>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <h2>BloodCare</h2>
+    <p>Connecting donors. Saving lives.</p>
+    <p>© 2026 BloodCare. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>

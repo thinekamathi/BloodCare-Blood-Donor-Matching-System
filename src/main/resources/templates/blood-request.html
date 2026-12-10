@@ -1,0 +1,261 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Request Blood | BloodCare</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f7f8fc;
+            color: #25253a;
+        }
+
+        nav {
+            background: white;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 12px #0000000d;
+        }
+
+        .logo {
+            color: #d62839;
+            font-size: 24px;
+            font-weight: 800;
+        }
+
+        nav a {
+            color: #d62839;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 40px auto;
+            padding: 0 18px;
+        }
+
+        .heading { margin-bottom: 25px; }
+
+        .heading h1 {
+            font-size: 27px;
+            margin-bottom: 8px;
+        }
+
+        .heading p {
+            color: #777;
+            font-size: 14px;
+        }
+
+        .form-card {
+            background: white;
+            padding: 35px;
+            border-radius: 16px;
+            box-shadow: 0 5px 25px #00000009;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .field { margin-bottom: 20px; }
+
+        .field.full { grid-column: 1 / -1; }
+
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 13px;
+            outline: none;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: #d62839;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 85px;
+        }
+
+        .error {
+            color: #d62839;
+            font-size: 11px;
+            margin-top: 5px;
+            display: block;
+        }
+
+        .alert {
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 18px;
+            font-size: 13px;
+        }
+
+        .success { background: #e8f7ed; color: #16733b; }
+        .failure { background: #fff0f0; color: #c62828; }
+
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            background: #d62839;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 5px;
+        }
+
+        .submit-btn:hover { background: #ae1d2d; }
+
+        @media(max-width: 600px) {
+            .form-grid { grid-template-columns: 1fr; }
+            .field.full { grid-column: auto; }
+            .form-card { padding: 22px; }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">♥ BloodCare</div>
+    <a href="/dashboard">← Back to Dashboard</a>
+</nav>
+
+<div class="container">
+
+    <div class="heading">
+        <h1>Request Blood</h1>
+        <p>Fill in the details below to submit your blood requirement.</p>
+    </div>
+
+    <div class="form-card">
+
+        <div th:if="${successMessage}" class="alert success"
+             th:text="${successMessage}"></div>
+
+        <div th:if="${errorMessage}" class="alert failure"
+             th:text="${errorMessage}"></div>
+
+        <form th:action="@{/blood-request}"
+              th:object="${bloodRequest}" method="post">
+
+            <div class="form-grid">
+
+                <div class="field">
+                    <label>Patient Name</label>
+                    <input type="text" th:field="*{patientName}"
+                           placeholder="Enter patient name">
+                    <small class="error" th:errors="*{patientName}"></small>
+                </div>
+
+                <div class="field">
+                    <label>Contact Number</label>
+                    <input type="tel" th:field="*{contactNumber}"
+                           maxlength="10" placeholder="10-digit mobile number">
+                    <small class="error" th:errors="*{contactNumber}"></small>
+                </div>
+
+                <div class="field">
+                    <label>Required Blood Group</label>
+                    <select th:field="*{bloodGroup}">
+                        <option value="">Select blood group</option>
+                        <option th:each="group : ${bloodGroups}"
+                                th:value="${group}"
+                                th:text="${#strings.replace(#strings.replace(group.name(), '_POSITIVE', '+'), '_NEGATIVE', '-')}">
+                        </option>
+                    </select>
+                    <small class="error" th:errors="*{bloodGroup}"></small>
+                </div>
+
+                <div class="field">
+                    <label>Number of Units</label>
+                    <input type="number" th:field="*{units}"
+                           min="1" max="20" placeholder="Example: 2">
+                    <small class="error" th:errors="*{units}"></small>
+                </div>
+
+                <div class="field">
+                    <label>Hospital Name</label>
+                    <input type="text" th:field="*{hospitalName}"
+                           placeholder="Enter hospital name">
+                    <small class="error" th:errors="*{hospitalName}"></small>
+                </div>
+
+                <div class="field">
+                    <label>Required Date</label>
+                    <input type="date" th:field="*{requiredDate}">
+                    <small class="error" th:errors="*{requiredDate}"></small>
+                </div>
+
+                <div class="field full">
+                    <label>Hospital Address</label>
+                    <textarea th:field="*{hospitalAddress}"
+                              placeholder="Enter hospital full address"></textarea>
+                    <small class="error" th:errors="*{hospitalAddress}"></small>
+                </div>
+
+                <div class="field">
+                    <label>City</label>
+                    <input type="text" th:field="*{city}"
+                           placeholder="Enter city">
+                    <small class="error" th:errors="*{city}"></small>
+                </div>
+
+                <div class="field">
+                    <label>District</label>
+                    <input type="text" th:field="*{district}"
+                           placeholder="Enter district">
+                    <small class="error" th:errors="*{district}"></small>
+                </div>
+
+                <div class="field full">
+                    <label>Urgency</label>
+                    <select th:field="*{urgency}">
+                        <option value="">Select urgency</option>
+                        <option value="NORMAL">Normal</option>
+                        <option value="URGENT">Urgent</option>
+                        <option value="EMERGENCY">Emergency</option>
+                    </select>
+                    <small class="error" th:errors="*{urgency}"></small>
+                </div>
+
+            </div>
+
+            <button type="submit" class="submit-btn">
+                Submit Blood Request
+            </button>
+
+        </form>
+    </div>
+</div>
+
+</body>
+</html>
